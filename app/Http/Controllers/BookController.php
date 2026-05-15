@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Book;
 use App\Models\Bookshelf;
+use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 
@@ -37,8 +38,9 @@ class BookController extends Controller
 
         if ($request->hasFile('cover')) {
             $path = $request->file('cover')->storeAs(
-                'public/cover_buku',
-                'cover_buku_' . time() . '.' . $request->file('cover')->extension()
+                'cover_buku',
+                'cover_buku_' . time() . '.' . $request->file('cover')->extension(),
+                'public'
             );
             $validated['cover'] = basename($path);
         }
@@ -105,5 +107,12 @@ class BookController extends Controller
             'alert-type' => 'success'
         );
         return redirect()->route('books')->with($notification);
+    }
+
+    public function print(){
+        $books = Book::all();
+
+        $pdf = Pdf::loadView('books.print', ['books' => $books]);
+        return $pdf->stream('daftar_buku.pdf');
     }
 }
