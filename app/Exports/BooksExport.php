@@ -22,6 +22,9 @@ class BooksExport implements FromArray, WithHeadings,ShouldAutoSize
             'penulis',
             'tahun',
             'penerbit',
+            'kota',
+            'quantity',
+            'kategori',
         ];
     }
 }

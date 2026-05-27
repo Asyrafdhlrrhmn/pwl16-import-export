@@ -101,11 +101,11 @@ class BookController extends Controller
     public function destroy(string $id){
         $book = Book::findOrFail($id);
 
-        Storage::delete('public/cover_buku'.$book->cover);
+        Storage::delete('public/cover_buku/'.$book->cover);
 
         $book->delete();
         $notification = array(
-            'messages' => 'Data buku berhasil dihapus',
+            'message' => 'Data buku berhasil dihapus',
             'alert-type' => 'success'
         );
         return redirect()->route('books')->with($notification);
@@ -129,7 +129,7 @@ class BookController extends Controller
 
         Excel::import(new BooksImport, $req->file('file'));
         $notification = array(
-            'messages' => 'Data buku berhasil di import',
+            'message' => 'Data buku berhasil di import',
             'alert-type' => 'success'
         );
         return redirect()->route('books')->with($notification);

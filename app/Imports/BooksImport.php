@@ -21,6 +21,7 @@ class BooksImport implements ToModel,WithHeadingRow
             'year' => $row['tahun'],
             'publisher' => $row['penerbit'],
             'city' => $row['kota'],
+            'quantity' => $row['quantity'],
             'bookshelf_id' => $row['kategori'],
         ]);
     }
